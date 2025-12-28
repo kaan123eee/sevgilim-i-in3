@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Seni Çok Seviyorum ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: radial-gradient(circle at top, #ff9a9e, #fad0c4);
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 600px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            opacity: 0;
+            animation: fadeIn 2s forwards;
+            animation-delay: 2s;
+        }
+
+        h1 {
+            color: #c0392b;
+        }
+
+        p {
+            font-size: 18px;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        .start-screen {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            cursor: pointer;
+        }
+
+        .start-box {
+            background: white;
+            padding: 25px 35px;
+            border-radius: 15px;
+            font-size: 20px;
+            color: #c0392b;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .heart {
+            position: absolute;
+            color: #e74c3c;
+            font-size: 20px;
+            animation: floatUp 4s linear forwards;
+            opacity: 0.8;
+        }
+
+        @keyframes floatUp {
+            from {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-800px) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="start-screen" id="startScreen">
+    <div class="start-box">
+        ❤️ Tıklayınca sürpriz başlasın ❤️
+    </div>
+</div>
+
+<audio id="music" loop>
+    <!-- Buraya romantik bir mp3 koy -->
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>Sevgilim ❤️</h1>
+    <p>
+        Umarım birlikte bir ömür geçiririz.<br><br>
+        Biliyorum pek kolay geçmiyor ilişkimiz ama ben gerçekten
+        seninle olmak için elimden gelenin en iyisini yapacağım,
+        beni bırakma benden vazgeçme seni her zaman mutlu etmeye
+        çalışacağım sevgilim.<br><br>
+        İyi ki varsın seni çok seviyorum.
+    </p>
+</div>
+
+<script>
+    const startScreen = document.getElementById("startScreen");
+    const music = document.getElementById("music");
+
+    startScreen.addEventListener("click", () => {
+        startScreen.style.display = "none";
+        music.play();
+        createHearts();
+    });
+
+    function createHearts() {
+        for (let i = 0; i < 40; i++) {
+            setTimeout(() => {
+                const heart = document.createElement("div");
+                heart.classList.add("heart");
+                heart.innerHTML = "❤️";
+                heart.style.left = Math.random() * window.innerWidth + "px";
+                heart.style.bottom = "-30px";
+                heart.style.fontSize = (20 + Math.random() * 20) + "px";
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 4000);
+            }, i * 100);
+        }
+    }
+</script>
+
+</body>
+</html>
